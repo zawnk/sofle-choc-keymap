@@ -35,6 +35,18 @@ combo_t key_combos[] = {
 	[COMBO_ENABLE_CAPS_WORD_QWERTY] = COMBO(combo_enable_caps_word_qwerty, QK_CAPS_WORD_TOGGLE),
 };
 
+bool get_auto_shifted_key(uint16_t keycode, keyrecord_t *record) {
+    if (IS_LAYER_ON(_GAMING)) {
+        return false;
+    }
+    switch (keycode) {
+        case AUTO_SHIFT_NUMERIC:
+        case AUTO_SHIFT_SYMBOLS:
+            return true;
+    }
+    return get_custom_auto_shifted_key(keycode, record);
+}
+
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	[_QWERTY] = LAYOUT( \
 	  KC_ESC,			KC_1,			KC_2,			KC_3,			KC_4,			KC_5,									KC_6,		KC_7,			KC_8,			KC_9,			KC_0,					XXXXXXX, \
